@@ -117,29 +117,17 @@ h1, h2 {
 }
 
 
-/* The date on the timeline */
-.timeline-date {
+/* The points on the timeline */
+.timeline-container::after {
+    content: '';
     position: absolute;
-    transform: translateX(-50%);
-    top: 20px;
-    background-color: var(--base);
-    padding: 4px 8px;
-    z-index: 2;
-    border-radius: 8px;
-    font-size: 0.9em;
-    color: var(--peach);
-    white-space: nowrap;
-    border: 3px solid var(--text); /* Create a gap in the line */
+    width: 15px;
+    height: 15px;
+    background-color: var(--pink);
+    top: 28px; /* Adjust vertical position */
+    border-radius: 50%;
+    z-index: 1;
 }
-
-.left .timeline-date {
-    left: 100%;
-}
-
-.right .timeline-date {
-    left: 0%;
-}
-
 
 /* Place the container to the left */
 .left {
@@ -151,6 +139,16 @@ h1, h2 {
     left: 50%;
 }
 
+/* Position points for left containers */
+.left::after {
+    right: -7.5px; /* (width / 2) */
+}
+
+/* Position points for right containers */
+.right::after {
+    left: -7.5px; /* (width / 2) */
+}
+
 
 /* The timeline content */
 .timeline-content {
@@ -160,13 +158,19 @@ h1, h2 {
     border-radius: 6px;
 }
 
+.timeline-content h3 {
+    color: var(--peach);
+    font-size: 1.1em;
+    margin-top: 0;
+}
+
 .left .timeline-content {
-    margin-left: auto; 
-    margin-right: 80px; /* Desired gap from the central line */
+    margin-left: auto;
+    margin-right: 30px; /* Desired gap from the central line */
 }
 
 .right .timeline-content {
-    margin-left: 80px; /* Desired gap from the central line */
+    margin-left: 30px; /* Desired gap from the central line */
 }
 
 footer {
