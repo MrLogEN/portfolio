@@ -107,8 +107,12 @@ h1, h2 {
     margin: 0 auto;
 }
 
+.timeline-events {
+    position: relative;
+}
+
 /* Timeline vertical line */
-.timeline::after {
+.timeline-events::after {
     content: '';
     position: absolute;
     width: 2px;
@@ -131,7 +135,8 @@ h1, h2 {
     padding-top: 0;
 }
 
-.timeline-container:last-of-type {
+/* Don't add extra padding to the real last item in the list */
+.timeline-events .timeline-container:last-of-type {
     padding-bottom: 0;
 }
 
@@ -191,6 +196,50 @@ h1, h2 {
 .right .timeline-content {
     margin-left: 30px; /* Desired gap from the central line */
 }
+
+/* Styles for the end of the timeline */
+#timeline-ender {
+    width: 100%;
+    left: 0;
+    text-align: center;
+}
+
+#timeline-ender .timeline-content {
+    background-color: transparent;
+    margin: 0 auto;
+    padding: 140px 0 0 0; /* Position text below the newly positioned dot */
+}
+
+/* The point for the ender doesn't need to be offset */
+#timeline-ender::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Dashed line to prolong the timeline */
+#timeline-ender::before {
+    content: '';
+    position: absolute;
+    top: -30px; /* Adjusted to move upwards and connect to the solid line */
+    left: 50%;
+    margin-left: -1px; /* Align with main line */
+    width: 2px;
+    height: 150px; /* Increased length of the dashed line to 150px */
+    border-left: 2px dashed var(--text);
+}
+
+/* Make the ender dot hollow */
+#timeline-ender::after {
+    background-color: var(--base); /* Match page background */
+    border: 2px solid var(--text);
+    width: 6px; /* Adjust size for border */
+    height: 6px; /* Adjust size for border */
+    left: 50%;
+    transform: translateX(-50%);
+    top: 115px; /* Adjusted to align with the bottom of the 150px dashed line */
+    z-index: 2; /* Ensure it's above the dashed line */
+}
+
 
 footer {
     background-color: var(--crust);
