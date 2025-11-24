@@ -1,12 +1,12 @@
 :root {
-    --base: #1e1e2e;
-    --crust: #181825;
-    --mantle: #313244;
-    --text: #cdd6f4;
-    --pink: #f5c2e7;
-    --blue: #89b4fa;
-    --green: #a6e3a1;
-    --peach: #fab387;
+    --base: #eff1f5;
+    --crust: #dce0e8;
+    --mantle: #e6e9ed;
+    --text: #4c4f69;
+    --pink: #ea76cb;
+    --blue: #1e66f5;
+    --green: #40a02b;
+    --peach: #fe640b;
 }
 
 body {
@@ -49,6 +49,8 @@ nav a:hover {
 
 main {
     padding: 2rem;
+    max-width: 960px; /* Or a suitable max-width for your design */
+    margin: auto; /* Center the content */
 }
 
 section {
