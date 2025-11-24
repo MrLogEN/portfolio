@@ -107,6 +107,41 @@ h1, h2 {
     margin: 0 auto;
 }
 
+/* Styles for the future top arrow and dashed line */
+#timeline-future {
+    position: relative;
+    height: 98px; /* Adjusted height to connect to the solid line */
+    width: 100%;
+    text-align: center;
+}
+
+#timeline-future::before {
+    content: '';
+    position: absolute;
+    top: 0; /* Position arrow at the very top of #timeline-future */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid var(--text); /* Upward pointing arrow */
+    z-index: 2; /* Ensure it's above the dashed line */
+}
+
+#timeline-future::after {
+    content: '';
+    position: absolute;
+    top: 6px; /* Starts below the arrow */
+    left: 50%;
+    margin-left: -1px;
+    height: calc(100% - 6px); /* Fills container minus arrow height */
+    width: 2px;
+    border-left: 2px dashed var(--text);
+    z-index: 1;
+}
+
+
 .timeline-events {
     position: relative;
 }
@@ -117,8 +152,8 @@ h1, h2 {
     position: absolute;
     width: 2px;
     background-color: var(--text);
-    top: 0;
-    bottom: 0;
+    top: 0px; /* Start from the first point's top */
+    bottom: 0; /* Extend to the bottom of .timeline-events */
     left: 50%;
     margin-left: -1px;
 }
@@ -133,11 +168,6 @@ h1, h2 {
 
 .timeline-container:first-of-type {
     padding-top: 0;
-}
-
-/* Don't add extra padding to the real last item in the list */
-.timeline-events .timeline-container:last-of-type {
-    padding-bottom: 0;
 }
 
 
@@ -249,4 +279,34 @@ footer {
 
 footer a {
     color: var(--blue);
+}
+
+.social-icon {
+    width: 32px;
+    height: 32px;
+    fill: var(--text);
+}
+
+a:has(> .social-icon):hover {
+    fill: var(--pink);
+}
+
+/* Button styles */
+.button {
+    display: inline-block;
+    background-color: var(--blue);
+    color: var(--base);
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s ease;
+    max-width: fit-content;
+    width: auto;
+    margin: 0 auto;
+}
+
+.button:hover {
+    background-color: var(--pink);
+    color: var(--crust);
 }
