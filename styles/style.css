@@ -18,7 +18,7 @@ body {
 }
 
 header {
-    background-color: var(--crust);
+    background-color: var(--base);
     padding: 1rem;
     position: sticky;
     top: 0;
@@ -26,21 +26,38 @@ header {
 }
 
 nav ul {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    justify-content: center;
+}
+
+/* The line */
+nav ul::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--text);
+    z-index: 1;
 }
 
 nav li {
-    margin: 0 1rem;
+    margin: 0;
+    z-index: 2; /* Make sure the li is on top of the line */
 }
 
 nav a {
     color: var(--text);
     text-decoration: none;
     font-weight: bold;
+    background-color: var(--base); /* Match the header background */
+    padding: 0 1rem; /* This creates the "gap" */
 }
 
 nav a:hover {
@@ -94,12 +111,12 @@ h1, h2 {
 .timeline::after {
     content: '';
     position: absolute;
-    width: 6px;
+    width: 2px;
     background-color: var(--text);
     top: 0;
     bottom: 0;
     left: 50%;
-    margin-left: -3px;
+    margin-left: -1px;
 }
 
 /* Timeline containers */
@@ -123,10 +140,10 @@ h1, h2 {
 .timeline-container::after {
     content: '';
     position: absolute;
-    width: 15px;
-    height: 15px;
-    background-color: var(--pink);
-    top: 28px; /* Adjust vertical position */
+    width: 10px;
+    height: 10px;
+    background-color: var(--text);
+    top: 28px;
     border-radius: 50%;
     z-index: 1;
 }
@@ -143,12 +160,12 @@ h1, h2 {
 
 /* Position points for left containers */
 .left::after {
-    right: -7.5px; /* (width / 2) */
+    right: -5px; /* (width / 2) */
 }
 
 /* Position points for right containers */
 .right::after {
-    left: -7.5px; /* (width / 2) */
+    left: -5px; /* (width / 2) */
 }
 
 
